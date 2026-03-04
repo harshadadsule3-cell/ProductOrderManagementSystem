@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .login-wrapper {
+            max-width: 400px;
+            margin: 4rem auto;
+            background: white;
+            border: 1px solid #ddd;
+            padding: 2rem;
+        }
+
+        h2 {
+            text-align: center;
+            margin-top: 0;
+        }
+
+        .toggle-link {
+            text-align: center;
+            margin-top: 1rem;
+            display: block;
+            color: #333;
+        }
+    </style>
+</head>
+
+<body>
+    <nav>
+        <span class="nav-brand">Shop</span>
+    </nav>
+
+    <div id="login-section" class="login-wrapper">
+        <h2>Login</h2>
+        <div id="alert-box" class="alert"></div>
+        <div class="form-group">
+            <label>Username</label>
+            <input type="text" id="username">
+        </div>
+        <div class="form-group">
+            <label>Password</label>
+            <input type="password" id="password">
+        </div>
+        <button onclick="auth('login')" class="btn" style="width: 100%;">Login</button>
+        <a href="#" onclick="toggleAuth()" class="toggle-link">New here? Register</a>
+    </div>
+
+    <div id="register-section" class="login-wrapper" style="display: none;">
+        <h2>Register</h2>
+        <div id="reg-alert-box" class="alert"></div>
+        <div class="form-group">
+            <label>Username</label>
+            <input type="text" id="reg-username">
+        </div>
+        <div class="form-group">
+            <label>Password</label>
+            <input type="password" id="reg-password">
+        </div>
+        <div class="form-group">
+            <label>Role</label>
+            <select id="reg-role">
+                <option value="USER">User</option>
+                <option value="ADMIN">Admin</option>
+            </select>
+        </div>
+        <button onclick="auth('register')" class="btn" style="width: 100%;">Register</button>
+        <a href="#" onclick="toggleAuth()" class="toggle-link">Already have an account? Login</a>
+    </div>
+
+    <script src="js/app.js"></script>
+    <script>
+        function toggleAuth() {
+            const login = document.getElementById('login-section');
+            const reg = document.getElementById('register-section');
+            if (login.style.display === 'none') {
+                login.style.display = 'block';
+                reg.style.display = 'none';
+            } else {
+                login.style.display = 'none';
+                reg.style.display = 'block';
+            }
+        }
+    </script>
+</body>
+
+</html>

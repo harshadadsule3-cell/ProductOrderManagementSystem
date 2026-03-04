@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shop - Product Management System</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <nav>
+        <a href="index.html" class="nav-brand">Shop</a>
+        <div class="nav-links">
+            <a href="index.html">Products</a>
+            <a href="cart.html" class="cart-icon">Cart <span id="cart-count" class="cart-count">0</span></a>
+            <a href="admin.html" id="admin-link">Admin</a>
+            <a href="login.html" id="login-link">Login</a>
+            <a href="javascript:void(0)" id="logout-link" style="display:none" onclick="logout()">Logout</a>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="hero">
+            <h1>Explore Only</h1>
+            <p>Quality products at the best prices.</p>
+        </div>
+
+        <div id="alert-box" class="alert"></div>
+
+        <div id="products-grid" class="products-grid">
+
+            <p>Loading products...</p>
+        </div>
+    </div>
+
+    <script src="js/app.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            loadProducts();
+            updateCart();
+            checkAuth();
+        });
+    </script>
+</body>
+
+</html>
